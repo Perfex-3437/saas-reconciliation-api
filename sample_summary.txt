@@ -1,0 +1,10 @@
+SaaS MONTHLY RECONCILIATION — SYNTHETIC DEMO
+Gross revenue: $8,010.00
+Refunds: $320.00
+Net revenue: $7,690.00
+Expenses: $1,200.00
+Orphan customer IDs: 1
+
+Recommendations:
+- Reconcile orphan revenue customer IDs before using customer-level metrics in a meeting.
+- Review refunds as a percentage of gross revenue and inspect the largest refund rows.

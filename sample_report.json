@@ -1,0 +1,243 @@
+{
+  "report_type": "SaaS Monthly Reconciliation",
+  "generated_at": "2026-11-03T11:15:13Z",
+  "source_files": {
+    "revenue": "sample_revenue.csv",
+    "customers": "sample_customers.csv",
+    "expenses": "sample_expenses.csv"
+  },
+  "mappings": {
+    "revenue": {
+      "date": "date",
+      "amount": "amount",
+      "customer_id": "customer_id",
+      "transaction_id": "transaction_id",
+      "status": null,
+      "type": "type"
+    },
+    "customers": {
+      "date": "date",
+      "amount": null,
+      "customer_id": "customer_id",
+      "transaction_id": null,
+      "status": "status",
+      "type": null
+    },
+    "expenses": {
+      "date": "date",
+      "amount": "amount",
+      "customer_id": null,
+      "transaction_id": null,
+      "status": null,
+      "type": "category"
+    }
+  },
+  "metrics": {
+    "gross_revenue": 8010.0,
+    "refunds": 320.0,
+    "net_revenue": 7690.0,
+    "expenses": 1200.0,
+    "operating_surplus_before_other_costs": 6490.0,
+    "customer_records": 3,
+    "unique_customers": 3,
+    "active_customers": 2,
+    "churned_customers": 1,
+    "orphan_revenue_customer_ids": 1,
+    "month_count": 3,
+    "latest_month": "2026-03",
+    "latest_month_revenue": 3020.0,
+    "previous_month": "2026-02",
+    "previous_month_revenue": 2740.0,
+    "month_over_month_change_percent": 10.22
+  },
+  "monthly_revenue": [
+    {
+      "month": "2026-01",
+      "net_revenue": 1930.0
+    },
+    {
+      "month": "2026-02",
+      "net_revenue": 2740.0
+    },
+    {
+      "month": "2026-03",
+      "net_revenue": 3020.0
+    }
+  ],
+  "issue_counts": {
+    "revenue_customer_mismatch": 1
+  },
+  "recommendations": [
+    "Reconcile orphan revenue customer IDs before using customer-level metrics in a meeting.",
+    "Review refunds as a percentage of gross revenue and inspect the largest refund rows."
+  ],
+  "issues": [
+    {
+      "type": "revenue_customer_mismatch",
+      "source": "revenue/customers",
+      "row": "",
+      "detail": "cus_999 (1 transactions)"
+    }
+  ],
+  "cleaned": {
+    "revenue": [
+      {
+        "date": "2026-01-03",
+        "month": "2026-01",
+        "amount": "1200",
+        "customer_id": "cus_001",
+        "transaction_id": "ch_1001",
+        "status": "",
+        "type": "charge"
+      },
+      {
+        "date": "2026-01-10",
+        "month": "2026-01",
+        "amount": "850",
+        "customer_id": "cus_002",
+        "transaction_id": "ch_1002",
+        "status": "",
+        "type": "charge"
+      },
+      {
+        "date": "2026-01-18",
+        "month": "2026-01",
+        "amount": "-120",
+        "customer_id": "cus_001",
+        "transaction_id": "re_1003",
+        "status": "",
+        "type": "refund"
+      },
+      {
+        "date": "2026-02-02",
+        "month": "2026-02",
+        "amount": "1450",
+        "customer_id": "cus_001",
+        "transaction_id": "ch_1004",
+        "status": "",
+        "type": "charge"
+      },
+      {
+        "date": "2026-02-11",
+        "month": "2026-02",
+        "amount": "990",
+        "customer_id": "cus_002",
+        "transaction_id": "ch_1005",
+        "status": "",
+        "type": "charge"
+      },
+      {
+        "date": "2026-02-19",
+        "month": "2026-02",
+        "amount": "300",
+        "customer_id": "cus_003",
+        "transaction_id": "ch_1006",
+        "status": "",
+        "type": "charge"
+      },
+      {
+        "date": "2026-03-03",
+        "month": "2026-03",
+        "amount": "1700",
+        "customer_id": "cus_001",
+        "transaction_id": "ch_1007",
+        "status": "",
+        "type": "charge"
+      },
+      {
+        "date": "2026-03-09",
+        "month": "2026-03",
+        "amount": "1120",
+        "customer_id": "cus_002",
+        "transaction_id": "ch_1008",
+        "status": "",
+        "type": "charge"
+      },
+      {
+        "date": "2026-03-17",
+        "month": "2026-03",
+        "amount": "-200",
+        "customer_id": "cus_001",
+        "transaction_id": "re_1009",
+        "status": "",
+        "type": "refund"
+      },
+      {
+        "date": "2026-03-22",
+        "month": "2026-03",
+        "amount": "400",
+        "customer_id": "cus_999",
+        "transaction_id": "ch_1010",
+        "status": "",
+        "type": "charge"
+      }
+    ],
+    "customers": [
+      {
+        "date": "2026-01-01",
+        "month": "2026-01",
+        "amount": "",
+        "customer_id": "cus_001",
+        "transaction_id": "",
+        "status": "active",
+        "type": ""
+      },
+      {
+        "date": "2026-01-01",
+        "month": "2026-01",
+        "amount": "",
+        "customer_id": "cus_002",
+        "transaction_id": "",
+        "status": "active",
+        "type": ""
+      },
+      {
+        "date": "2026-02-01",
+        "month": "2026-02",
+        "amount": "",
+        "customer_id": "cus_003",
+        "transaction_id": "",
+        "status": "churned",
+        "type": ""
+      }
+    ],
+    "expenses": [
+      {
+        "date": "2026-01-31",
+        "month": "2026-01",
+        "amount": "280",
+        "customer_id": "",
+        "transaction_id": "",
+        "status": "",
+        "type": "hosting"
+      },
+      {
+        "date": "2026-02-28",
+        "month": "2026-02",
+        "amount": "320",
+        "customer_id": "",
+        "transaction_id": "",
+        "status": "",
+        "type": "hosting"
+      },
+      {
+        "date": "2026-03-31",
+        "month": "2026-03",
+        "amount": "410",
+        "customer_id": "",
+        "transaction_id": "",
+        "status": "",
+        "type": "hosting"
+      },
+      {
+        "date": "2026-03-31",
+        "month": "2026-03",
+        "amount": "190",
+        "customer_id": "",
+        "transaction_id": "",
+        "status": "",
+        "type": "software"
+      }
+    ]
+  }
+}

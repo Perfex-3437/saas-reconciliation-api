@@ -1,0 +1,11 @@
+date,amount,customer_id,transaction_id,type
+2026-01-03,1200,cus_001,ch_1001,charge
+2026-01-10,850,cus_002,ch_1002,charge
+2026-01-18,-120,cus_001,re_1003,refund
+2026-02-02,1450,cus_001,ch_1004,charge
+2026-02-11,990,cus_002,ch_1005,charge
+2026-02-19,300,cus_003,ch_1006,charge
+2026-03-03,1700,cus_001,ch_1007,charge
+2026-03-09,1120,cus_002,ch_1008,charge
+2026-03-17,-200,cus_001,re_1009,refund
+2026-03-22,400,cus_999,ch_1010,charge

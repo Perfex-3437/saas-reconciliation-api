@@ -1,0 +1,4 @@
+customer_id,status,date
+cus_001,active,2026-01-01
+cus_002,active,2026-01-01
+cus_003,churned,2026-02-01

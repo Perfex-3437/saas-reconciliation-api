@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: saas-reconciliation-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: MAX_ROWS
+        value: "2000"
+      - key: MAX_FILE_BYTES
+        value: "2000000"
