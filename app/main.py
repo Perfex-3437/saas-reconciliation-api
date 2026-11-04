@@ -111,7 +111,7 @@ async def reconcile_endpoint(
         bundle.writestr("report.json", json.dumps(report, indent=2, default=str))
         bundle.writestr("executive_summary.txt", _summary_text(report))
         bundle.writestr(
-            "review_notes.txt",
+            "review_notes.md",
             "REVIEW NOTES\n"
             "============\n\n"
             "This section is an optional draft interpretation based only on minimized, deterministic report data. "
