@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 
 from .engine import InputError, load_csv, reconcile
+from .review import generate_review
 
 MAX_ROWS = int(os.getenv("MAX_ROWS", "2000"))
 MAX_FILE_BYTES = int(os.getenv("MAX_FILE_BYTES", "2000000"))
@@ -104,10 +105,20 @@ async def reconcile_endpoint(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     report["report_label"] = report_label.strip() or "SaaS Monthly Reconciliation"
+    llm_review = generate_review(report)
     archive = io.BytesIO()
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
         bundle.writestr("report.json", json.dumps(report, indent=2, default=str))
         bundle.writestr("executive_summary.txt", _summary_text(report))
+        bundle.writestr(
+            "llm_review.txt",
+            "LLM-ASSISTED REVIEW\n"
+            "===================\n\n"
+            "This section is an optional draft interpretation based only on minimized, deterministic report data. "
+            "The calculations in report.json and executive_summary.txt are the source of truth. Review this section "
+            "before distribution.\n\n"
+            f"{llm_review}\n",
+        )
         bundle.writestr("revenue_cleaned.csv", _csv_bytes(report["cleaned"]["revenue"]))
         bundle.writestr("customers_cleaned.csv", _csv_bytes(report["cleaned"]["customers"]))
         bundle.writestr("expenses_cleaned.csv", _csv_bytes(report["cleaned"]["expenses"]))
